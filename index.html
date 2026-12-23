@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DexTacHIL-RL is a real-world visuo-tactile human-in-the-loop reinforcement learning framework that turns 16-DoF dexterous hand control into progress along a task-specific path of key hand states.">
+  <meta name="citation_title" content="DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning">
+  <meta name="citation_author" content="Ruiqiang Wang">
+  <meta name="citation_author" content="Fucai Zhu">
+  <meta name="citation_author" content="Yanhou Lai">
+  <meta name="citation_author" content="Koichi Hashimoto">
+  <meta name="citation_publication_date" content="2026/12/03">
+  <meta name="citation_arxiv_id" content="2612.05756">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.05756">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0b0e14">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DexTacHIL-RL">
+  <meta property="og:title" content="DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning">
+  <meta property="og:description" content="A human and a policy share one low-dimensional way to correct a 16-DoF hand: moving forward or backward along a path of key hand states. Fingertip touch tells both when a grasp is real.">
+  <meta property="og:image" content="assets/video/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>DexTacHIL-RL | Task-Constrained Human Intervention for Dexterous RL</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true">
+  <symbol id="icon-paper" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+  <symbol id="icon-code" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="icon-video" viewBox="0 0 24 24"><rect x="3.5" y="5" width="13" height="14" rx="2"/><path d="m16.5 10 4-2v8l-4-2z"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6M12 8v11"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="wordmark" href="#main"><img src="assets/logo.svg" width="28" height="28" alt="">DexTacHIL-RL</a>
+    <div class="nav-links">
+      <a href="#results">Results</a>
+      <a href="#idea">Idea</a>
+      <a href="#method">Method</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#user-study">User study</a>
+      <a href="#citation">Cite</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ───────────── Hero ───────────── -->
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-inner wrap">
+      <p class="eyebrow"><span>Dex</span>terous · <span>Tac</span>tile · <span>H</span>uman-<span>i</span>n-the-<span>L</span>oop <span>RL</span></p>
+      <h1 id="title"><span class="hero-line">Sixteen joints.</span> <span class="hero-line grad">One progress coordinate.</span><span class="sr-only"> DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning</span></h1>
+      <p class="hero-sub" aria-hidden="true">DexTacHIL-RL: Task-Constrained Human Intervention for Visuo-Tactile Dexterous Reinforcement Learning</p>
+      <div id="author-block" class="hero-authors" hidden></div>
+      <p id="publication-status" class="publication-status" hidden></p>
+      <div id="resource-links" class="resource-links" aria-label="Project resources"></div>
+
+      <figure class="hero-frame">
+        <video data-autoplay src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Learned policies on four tasks with camera views and fingertip tactile heatmaps"></video>
+        <figcaption>Learned policies on four real-world tasks · camera views and fingertip tactile heatmaps · 4× speed</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────── Results ───────────── -->
+  <section id="results" class="band dark" aria-labelledby="results-title">
+    <div class="wrap">
+      <h2 id="results-title" class="sr-only">Real-robot results</h2>
+      <div class="stat-grid">
+        <article class="stat reveal"><p class="stat-value">90<small>%</small></p><p class="stat-label">Average success on four real tasks</p><p class="stat-delta">HG-DAgger: 23% · Diffusion Policy: 45%</p></article>
+        <article class="stat reveal"><p class="stat-value">43<small>→</small>90<small>%</small></p><p class="stat-label">Success without and with touch</p><p class="stat-delta">Same hand-state interface, vision only vs. visuo-tactile</p></article>
+        <article class="stat reveal"><p class="stat-value">−26<small>%</small></p><p class="stat-label">Training time with touch</p><p class="stat-delta">3.8 h → 2.8 h on average</p></article>
+        <article class="stat reveal"><p class="stat-value">16<small>→</small>1</p><p class="stat-label">Hand dimensions to command</p><p class="stat-delta">Shared by the operator and the policy</p></article>
+      </div>
+
+      <div class="compare reveal" data-compare-root>
+        <div class="compare-head">
+          <div>
+            <p class="kicker">Same interface · with and without fingertip touch</p>
+            <h3>Without touch, a grasp that only looks right gets verified. With touch, it has to be real.</h3>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Choose task">
+            <button role="tab" aria-selected="true" data-compare="ball">Ball pick-and-place</button>
+            <button role="tab" aria-selected="false" data-compare="twist">Bottle-cap twisting</button>
+            <button role="tab" aria-selected="false" data-compare="flip">Object flipping</button>
+            <button role="tab" aria-selected="false" data-compare="tube">Tube insertion</button>
+          </div>
+        </div>
+        <div class="compare-frame">
+          <video data-autoplay data-compare-video src="assets/video/ball.mp4" poster="assets/video/ball.jpg" muted loop playsinline controls aria-label="Policy rollouts with tactile (left) and without tactile (right)"></video>
+        </div>
+        <p class="fine" data-compare-note>Left: with tactile heatmaps. Right: vision only. From the front camera, the hand hides the ball, so the vision-only reward classifier accepts a grasp that did not happen and the policy moves on to placing with an empty hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Idea ───────────── -->
+  <section id="idea" class="band light" aria-labelledby="idea-title">
+    <div class="wrap section-heading">
+      <p class="kicker">The idea</p>
+      <h2 id="idea-title">A correction does not need arbitrary finger motion. It needs the next hand state.</h2>
+      <p>Human-in-the-loop RL learns from the moments a person takes over. With a dexterous hand, direct teleoperation makes those moments noisy: the same mistake gets a different finger motion every time. For tasks with ordered hand-object interaction stages, a useful correction is simply moving toward the next task-relevant configuration, such as open, grasped, rotated or aligned.</p>
+    </div>
+
+    <div class="wrap duo">
+      <figure class="media reveal">
+        <video data-autoplay data-src="assets/video/motivation.mp4" poster="assets/video/motivation.jpg" muted loop playsinline aria-label="Direct dexterous teleoperation failing at grasp mapping and fine manipulation"></video>
+        <figcaption><b class="tag bad">Direct teleoperation</b> High-DoF grasp mapping and fine adjustment are hard to repeat, so interventions differ from one attempt to the next.</figcaption>
+      </figure>
+      <figure class="media reveal">
+        <video data-autoplay data-src="assets/video/hand_state.mp4" poster="assets/video/hand_state.jpg" muted loop playsinline aria-label="Hand-over-hand teaching of key hand states and their projection to a one-dimensional progress value"></video>
+        <figcaption><b class="tag good">Hand-state path</b> A few key hand states, taught hand-over-hand, define a path. The hand is commanded by one number: progress along it.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap steps-grid">
+      <article class="step reveal"><span class="step-n">01</span><h3>Teach a few key hand states</h3><p>The operator moves the LEAP hand by hand into each configuration the task needs. Two to five 16-DoF poses per task are enough.</p></article>
+      <article class="step reveal"><span class="step-n">02</span><h3>Connect them into a path</h3><p>The poses become a piecewise-linear path in joint space, parameterised by normalised arc length. Cyclic tasks close the path and count laps.</p></article>
+      <article class="step reveal"><span class="step-n">03</span><h3>Command progress, not joints</h3><p>The operator presses forward or backward; the policy outputs <span class="math">Δq<sup>hand</sup></span>. Both act in the same one-dimensional space next to Cartesian arm motion.</p></article>
+      <article class="step reveal"><span class="step-n">04</span><h3>Let touch confirm contact</h3><p>Fingertip 9DTact heatmaps go into the policy and the reward classifier, so a grasp is verified by contact and not by how the scene looks.</p></article>
+    </div>
+
+    <div class="wrap">
+      <figure class="figure narrow reveal">
+        <a href="assets/img/overview.webp" target="_blank" rel="noopener"><img src="assets/img/overview.webp" loading="lazy" alt="Overview: direct teleoperation produces task-irrelevant motion; DexTacHIL-RL projects the 16-DoF hand state onto a task-specific path and uses the one-dimensional progress inside a visuo-tactile HIL-RL policy."></a>
+        <figcaption><b>Overview.</b> (a) Direct dexterous teleoperation introduces redundant, task-irrelevant motion. (b) Key hand states define a task-specific path; the raw 16-DoF state is projected onto it and represented by one progress coordinate. (c) The policy observes robot state, camera images, tactile heatmaps and hand progress, and outputs arm motion plus a progress increment.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────── Method ───────────── -->
+  <section id="method" class="band tint" aria-labelledby="method-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Method</p>
+      <h2 id="method-title">One path per task. The same seven numbers for human and policy.</h2>
+      <p>The action is <span class="math">{Δx, Δy, Δz, Δφ, Δθ, Δψ, Δq<sup>hand</sup>}</span>: six Cartesian arm increments and one hand-progress increment. Encoding projects the measured joints onto the path; decoding interpolates between the two neighbouring key states.</p>
+    </div>
+
+    <div class="wrap">
+      <figure class="figure reveal">
+        <a href="assets/img/architecture.webp" target="_blank" rel="noopener"><img src="assets/img/architecture.webp" loading="lazy" alt="Hand-state representation, human intervention along the path for non-repetitive and repetitive tasks, and decoding of progress back to a 16-DoF hand target."></a>
+        <figcaption><b>Hand-state representation and arm-hand correction.</b> (a) Key LEAP hand configurations define a piecewise-linear path; the current state is projected onto it. (b) During intervention the operator corrects arm translation and moves the hand forward or backward along the path. Open paths use a bounded coordinate; cyclic paths extend across repeated cycles. (c) The updated progress is mapped back to a 16-DoF target by segment localisation and linear interpolation.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap cards-3">
+      <article class="card reveal">
+        <p class="card-k">Encode</p>
+        <h3>Joints → progress</h3>
+        <p>Project the 16-DoF state onto every segment, keep the closest point and read its normalised arc length <span class="math">ρ<sub>t</sub> ∈ [0, 1]</span>. With the cycle count <span class="math">δ<sub>t</sub></span>, the coordinate is <span class="math">q<sup>hand</sup> = ρ<sub>t</sub> + δ<sub>t</sub></span>.</p>
+      </article>
+      <article class="card reveal">
+        <p class="card-k">Act</p>
+        <h3>A bounded step along the path</h3>
+        <p><span class="math">q<sup>hand</sup><sub>t+1</sub> = q<sup>hand</sup><sub>t</sub> + α Δq<sup>hand</sup><sub>t</sub></span> with <span class="math">α = 1/20</span>, so one control step moves at most 5% of the path. The command comes from the policy or from two keys.</p>
+      </article>
+      <article class="card reveal">
+        <p class="card-k">Decode</p>
+        <h3>Progress → joints</h3>
+        <p>Find the active segment, interpolate linearly between its two key states, clip to the joint limits and rate-limit before sending the target to the hand.</p>
+      </article>
+    </div>
+
+    <div class="wrap split">
+      <div class="split-text reveal">
+        <p class="kicker">Tactile sensing</p>
+        <h3>Heatmaps instead of raw tactile images</h3>
+        <p>9DTact sensors sit on the thumb, index and middle fingertips. Raw images differ from sensor to sensor after fabrication, replacement and wear. A deformation map, normalised and colour-mapped on one scale, shows where contact is and looks the same across sensors.</p>
+        <p>Thumb and index heatmaps are used in three tasks; object flipping adds the middle finger, which supports the object from below.</p>
+      </div>
+      <figure class="figure reveal">
+        <a href="assets/img/heatmap.webp" target="_blank" rel="noopener"><img src="assets/img/heatmap.webp" loading="lazy" alt="Raw tactile images and heatmaps from two 9DTact sensor instances. The raw images differ in background and contain a local artifact; the heatmaps show the contact region consistently."></a>
+        <figcaption>Raw images and heatmaps from two sensor instances. The red ellipse marks an artifact in the raw image.</figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap split flip">
+      <figure class="media reveal">
+        <video data-autoplay data-src="assets/video/training.mp4" poster="assets/video/training.jpg" muted loop playsinline aria-label="Online training with keyboard interventions on four tasks"></video>
+        <figcaption>Online training with low-dimensional arm-hand intervention · 10× speed</figcaption>
+      </figure>
+      <div class="split-text reveal">
+        <p class="kicker">Policy learning</p>
+        <h3>Built on HIL-SERL</h3>
+        <p>The policy runs on its own until the operator steps in from the keyboard: six keys for arm translation and two for hand progress. Every transition goes to the replay buffer; intervened transitions also go to the demonstration buffer, and training samples both equally.</p>
+        <p>Training starts from 20 demonstrations per task, collected with the same keyboard interface. A binary reward classifier per task decides success from camera images and, in the full system, tactile heatmaps.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Tasks ───────────── -->
+  <section id="tasks" class="band light" aria-labelledby="tasks-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Tasks</p>
+      <h2 id="tasks-title">Four contact-rich tasks on a real arm and hand.</h2>
+      <p>Denso arm, 16-DoF LEAP hand, three fingertip 9DTact sensors, a front RealSense D455 and a wrist D405. An ATI force/torque sensor enables hand-over-hand teaching through impedance control.</p>
+    </div>
+    <div class="wrap task-grid">
+      <article class="task reveal">
+        <video data-autoplay data-src="assets/video/task_ball.mp4" poster="assets/video/task_ball.jpg" muted loop playsinline aria-label="Ball pick-and-place: learned policy with camera views and tactile heatmaps"></video>
+        <div class="task-body"><p class="task-path">Open → Grasped</p><h3>Ball pick-and-place</h3><p>Grasp verification under occlusion: from the front camera the hand hides the ball.</p></div>
+      </article>
+      <article class="task reveal">
+        <video data-autoplay data-src="assets/video/task_twist.mp4" poster="assets/video/task_twist.jpg" muted loop playsinline aria-label="Bottle-cap twisting: learned policy with camera views and tactile heatmaps"></video>
+        <div class="task-body"><p class="task-path">Open → Grasped → Rotated ↺</p><h3>Bottle-cap twisting</h3><p>A cyclic path: grasp, rotate, release and repeat until the cap can be lifted off.</p></div>
+      </article>
+      <article class="task reveal">
+        <video data-autoplay data-src="assets/video/task_flip.mp4" poster="assets/video/task_flip.jpg" muted loop playsinline aria-label="Object flipping: learned policy with camera views and tactile heatmaps"></video>
+        <div class="task-body"><p class="task-path">Open → Grasped → Lifted → Support → Flipped</p><h3>Object flipping</h3><p>Thumb and index hold the object while the middle finger moves under it to support the flip.</p></div>
+      </article>
+      <article class="task reveal">
+        <video data-autoplay data-src="assets/video/task_tube.mp4" poster="assets/video/task_tube.jpg" muted loop playsinline aria-label="Tube insertion: learned policy with camera views and tactile heatmaps"></video>
+        <div class="task-body"><p class="task-path">Open → Grasped → Aligned</p><h3>Tube insertion</h3><p>Precise insertion, where a tube that slips in the grasp can no longer be aligned.</p></div>
+      </article>
+    </div>
+    <p class="wrap fine dark-text">Each clip: front camera, second view and fingertip tactile heatmaps of the learned policy · 4× speed</p>
+    <div class="wrap">
+      <figure class="figure reveal">
+        <a href="assets/img/experiment.webp" target="_blank" rel="noopener"><img src="assets/img/experiment.webp" loading="lazy" alt="Representative stages of the four tasks with front and wrist camera views and the fingertip tactile heatmaps used as policy input."></a>
+        <figcaption>Representative stages of each task with the camera observations and tactile heatmaps given to the policy. Ball pick-and-place and bottle-cap twisting use two sub-policies executed in sequence.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ───────────── Evidence ───────────── -->
+  <section id="evidence" class="band tint" aria-labelledby="evidence-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Evidence</p>
+      <h2 id="evidence-title">20 evaluation trials per task and method.</h2>
+      <p>The baselines use the same observations and the same task-constrained action space as DexTacHIL-RL. HG-DAgger starts from 50 demonstrations and receives as many rollouts and corrections as our training; Diffusion Policy is trained offline on the same 50 demonstrations.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="chart reveal" role="img" aria-label="Success rate by task. HG-DAgger: 20, 5, 65, 0 percent, average 23. Diffusion Policy: 60, 30, 70, 20 percent, average 45. DexTacHIL-RL: 85, 85, 90, 100 percent, average 90.">
+        <div class="chart-head">
+          <h3>Success rate against imitation-learning baselines</h3>
+          <ul class="legend"><li><i class="sw s-a"></i>HG-DAgger</li><li><i class="sw s-b"></i>Diffusion Policy</li><li><i class="sw s-c"></i>DexTacHIL-RL (ours)</li></ul>
+        </div>
+        <div class="bars" data-bars="baselines"></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="trio reveal">
+        <figure class="media"><video data-autoplay data-src="assets/video/base_hg.mp4" poster="assets/video/base_hg.jpg" muted loop playsinline aria-label="HG-DAgger on bottle-cap twisting, a failed trial"></video><figcaption><b class="tag bad">HG-DAgger · 5%</b> A failed trial: the cap does not come off.</figcaption></figure>
+        <figure class="media"><video data-autoplay data-src="assets/video/base_dp.mp4" poster="assets/video/base_dp.jpg" muted loop playsinline aria-label="Diffusion Policy on bottle-cap twisting, a failed trial"></video><figcaption><b class="tag bad">Diffusion Policy · 30%</b> A failed trial: the cap does not come off.</figcaption></figure>
+        <figure class="media"><video data-autoplay data-src="assets/video/base_ours.mp4" poster="assets/video/base_ours.jpg" muted loop playsinline aria-label="DexTacHIL-RL on bottle-cap twisting, a successful trial"></video><figcaption><b class="tag good">DexTacHIL-RL · 85%</b> Twists the cap loose and lifts it off.</figcaption></figure>
+      </div>
+      <p class="fine dark-text">Bottle-cap twisting, front camera. One evaluation trial per method, sped up to the same length; the percentages are success rates over all 20 trials.</p>
+    </div>
+
+    <div class="wrap split top">
+      <div class="reveal">
+        <div class="chart" role="img" aria-label="Success rate without and with tactile sensing. Ball pick-and-place 15 to 85 percent, bottle-cap twisting 80 to 85, object flipping 40 to 90, tube insertion 35 to 100, average 43 to 90.">
+          <div class="chart-head">
+            <h3>Success rate without and with touch</h3>
+            <ul class="legend"><li><i class="sw s-b"></i>Vision only</li><li><i class="sw s-c"></i>Vision + touch</li></ul>
+          </div>
+          <div class="bars compact" data-bars="tactile"></div>
+        </div>
+        <div class="mini-stats">
+          <div><p class="mini-v">3.8 h → 2.8 h</p><p class="mini-l">average training time</p></div>
+          <div><p class="mini-v">20 s → 18 s</p><p class="mini-l">average completion time</p></div>
+        </div>
+      </div>
+      <figure class="figure reveal">
+        <a href="assets/img/effect.webp" target="_blank" rel="noopener"><img src="assets/img/effect.webp" loading="lazy" alt="Cases with and without tactile sensing in ball pick-and-place, bottle-cap twisting and tube insertion: correct grasp verification with touch, false verification, undetected unstable grasp and tube slip without."></a>
+        <figcaption><b>What touch changes.</b> (a) From the front view alone, grasp success is ambiguous. (b) Vision cannot tell a stable grasp from incidental contact during lifting. (c) An undetected unstable grasp lets the tube slip.</figcaption>
+      </figure>
+    </div>
+
+    <p class="wrap fine dark-text">Per-task training and completion times are in the <a href="https://arxiv.org/abs/2612.05756" target="_blank" rel="noopener">paper</a>.</p>
+  </section>
+
+  <!-- ───────────── User study ───────────── -->
+  <section id="user-study" class="band light" aria-labelledby="user-title">
+    <div class="wrap section-heading">
+      <p class="kicker">User study</p>
+      <h2 id="user-title">Eight participants, two interfaces, three tasks.</h2>
+      <p>The hand-state interface is compared with ViHaTeleop, which tracks the operator's wrist and fingers and retargets them to the robot. Both run on a Franka arm with a LEAP hand. Each participant had three minutes to get familiar with an interface, then five trials per task.</p>
+    </div>
+
+    <div class="wrap split">
+      <figure class="media reveal">
+        <video data-autoplay data-src="assets/video/user_study.mp4" poster="assets/video/user_study.jpg" muted loop playsinline aria-label="The same participant using ViHaTeleop and the hand-state interface"></video>
+        <figcaption>ViHaTeleop (left) and the hand-state interface (right)</figcaption>
+      </figure>
+      <div class="chart reveal" role="img" aria-label="Task success in the user study. ViHaTeleop: 88, 53, 40 percent, average 60. Hand-state interface: 100, 85, 88 percent, average 91.">
+        <div class="chart-head">
+          <h3>Task success</h3>
+          <ul class="legend"><li><i class="sw s-b"></i>ViHaTeleop</li><li><i class="sw s-c"></i>Hand-state interface (ours)</li></ul>
+        </div>
+        <div class="bars compact" data-bars="user"></div>
+      </div>
+    </div>
+
+    <div class="wrap split flip">
+      <figure class="figure reveal">
+        <a href="assets/img/violin.webp" target="_blank" rel="noopener"><img src="assets/img/violin.webp" loading="lazy" alt="Violin plots of participant ratings for ease of use, hand-state targeting, fine adjustment and physical workload for both interfaces."></a>
+        <figcaption>Subjective ratings on a 1–5 Likert scale. Blue: ViHaTeleop. Orange: hand-state interface.</figcaption>
+      </figure>
+      <div class="rating-list reveal">
+        <div class="rating"><p class="rating-name">Ease of use</p><p class="rating-val">2.88 <span>→</span> 4.25</p><p class="rating-p">p = 0.031</p></div>
+        <div class="rating"><p class="rating-name">Hand-state targeting</p><p class="rating-val">2.88 <span>→</span> 4.50</p><p class="rating-p">p = 0.016</p></div>
+        <div class="rating"><p class="rating-name">Fine adjustment</p><p class="rating-val">2.63 <span>→</span> 4.38</p><p class="rating-p">p = 0.031</p></div>
+        <div class="rating"><p class="rating-name">Physical workload <em>(lower is better)</em></p><p class="rating-val">3.38 <span>→</span> 1.25</p><p class="rating-p">p = 0.031</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Scope ───────────── -->
+  <section id="scope" class="band tint" aria-labelledby="scope-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Scope</p>
+      <h2 id="scope-title">What the method does not cover yet.</h2>
+    </div>
+    <div class="wrap cards-3">
+      <article class="card reveal"><p class="card-k">Path</p><h3>Defined per task</h3><p>Each task gets its own path, and corrections go forward or backward along an ordered sequence. Off-path recovery and branching contact sequences are not supported.</p></article>
+      <article class="card reveal"><p class="card-k">Touch</p><h3>Mainly for verification</h3><p>Tactile feedback is currently used mostly to confirm grasp and contact, not yet for finer contact reasoning.</p></article>
+      <article class="card reveal"><p class="card-k">Horizon</p><h3>Sequential sub-policies</h3><p>Ball pick-and-place and bottle-cap twisting use two policies executed in sequence instead of one end-to-end policy.</p></article>
+    </div>
+  </section>
+
+  <!-- ───────────── Video ───────────── -->
+  <section id="video" class="band dark" aria-labelledby="video-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Video</p>
+      <h2 id="video-title">Full paper video</h2>
+    </div>
+    <div class="wrap">
+      <div class="video-frame reveal">
+        <video src="assets/video/full.mp4" poster="assets/video/full.jpg" controls playsinline preload="none"></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── Citation ───────────── -->
+  <section id="citation" class="band light" aria-labelledby="cite-title">
+    <div class="wrap section-heading">
+      <p class="kicker">Citation</p>
+      <h2 id="cite-title">Cite this work</h2>
+    </div>
+    <div class="wrap">
+      <div class="bibtex reveal">
+        <span id="citation-label" class="citation-label"></span>
+        <button class="copy-btn" type="button" data-copy><svg aria-hidden="true"><use href="#icon-copy"/></svg><span>Copy BibTeX</span></button>
+        <pre><code id="bibtex"></code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="wordmark" href="#main"><img src="assets/logo.svg" width="28" height="28" alt="">DexTacHIL-RL</a>
+    <div class="footer-links">
+      <a id="website-source" href="#" hidden>Website source</a>
+      <a href="#main"><svg aria-hidden="true"><use href="#icon-up"/></svg>Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="site-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
