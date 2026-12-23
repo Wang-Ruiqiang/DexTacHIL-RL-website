@@ -26,7 +26,7 @@ window.SITE_CONFIG = {
   codeComingSoon: true,
 
   /* Link in the footer to the repository of this website. */
-  websiteSource: "",
+  websiteSource: "https://github.com/Wang-Ruiqiang/DexTacHIL-RL-website",
 
   arxivId: "2612.05756",
 
